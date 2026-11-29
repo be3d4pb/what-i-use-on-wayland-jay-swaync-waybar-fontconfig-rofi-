@@ -1,0 +1,196 @@
+#comments are for fags
+
+
+#kb
+keymap = { shortcuts-group = 0, rmlvo = { layout = "us,ru", options = "grp:alt_shift_toggle" } } #russian/english layout with alt/shift toggle
+repeat-rate = { rate = 100, delay = 200 }
+
+#inside stuff for nvidia gpu
+idle.minutes = 0
+gfx-api = "Vulkan"
+direct-scanout = true
+use-hardware-cursor = true
+
+#mouse cursor
+cursor-size = 24
+env = { XCURSOR_THEME = "xcursor-plan9", XCURSOR_SIZE = "24" }
+
+#general stuff
+unstable-mouse-follows-focus = true #goated goated, done one dwm through patches 
+window-management-key = "Super_L" #left super key
+show-bar = false
+show-titles = false 
+
+#startup
+on-graphics-initialized = [
+  { type = "exec", exec = "otd-daemon" }, #tablet drivers
+  { type = "exec", exec = ["swaybg", "-i", "/home/lorna/Pictures/wallpapers/oil_painting2.webp", "-m", "fill"] }, #wallpaper
+  { type = "exec", exec = { prog = "waybar", privileged = true } }, #bar
+  { type = "exec", exec = "swaync" }, #notifications
+]
+
+#for waybar
+[[clients]]
+match.tag = "bar"
+capabilities = ["layer-shell", "workspace-manager"]
+
+#gpu
+[[drm-devices]]
+name = "nvidia"
+match = { pci-vendor = 0x10de }
+flip-margin-ms = 0.5
+
+#overall look(black/white)
+[theme]
+border-width = 1 
+container-borders = "full"
+focused-border-color = "#ffffff"   
+border-color = "#000000"           
+highlight-color = "#111111"
+
+#monitors
+[[outputs]]
+name = "center"
+match.connector = "DP-3"
+mode = { width = 2560, height = 1440, refresh-rate = 143.973 }
+x = 1600
+y = 0
+tearing.mode = "variant1"
+vrr.mode = "never"
+
+[[outputs]]
+name = "left"
+match.connector = "HDMI-A-1"
+mode = { width = 1600, height = 900, refresh-rate = 60.0 }
+x = 0
+y = 1150
+tearing.mode = "never"
+vrr.mode = "never"
+
+[[outputs]]
+name = "right"
+match.connector = "DP-2"
+mode = { width = 1920, height = 1080, refresh-rate = 59.939 }
+x = 4160
+y = 0
+tearing.mode = "never"
+vrr.mode = "never"
+
+#mouse sens
+[[inputs]]
+match.is-pointer = true
+match.name = "Logitech G502 HERO"
+accel-profile = "Flat"
+accel-speed = -0.7
+
+#window rules
+[[windows]]
+match.any = [
+  { app-id-regex = "(?i)(amneziavpn|xarchiver|spotify|anki|pavucontrol|kdenlive)" },
+  { x-class-regex = "(?i)(amneziavpn|xarchiver|spotify|anki|pavucontrol|kdenlive)" },
+]
+initial-tile-state = "floating"
+[[windows]]
+match.any = [
+  { app-id = "mpv" },
+  { x-class = "mpv" },
+]action = "enter-fullscreen"
+[workspaces.scratch]
+type = "overlay"
+
+#keybinds
+#spawn
+[shortcuts]
+logo-b = { type = "exec", exec = "firefox" }
+logo-space = { type = "exec", exec = "alacritty" }
+logo-p = { type = "exec", exec = "pavucontrol" }
+logo-e = { type = "exec", exec = "thunar" }
+logo-d = { type = "exec", exec = ["rofi", "-matching", "prefix", "-modi", "drun", "-show", "drun", "-font", "Linux Libertine Mono O 12", "-show-icons"] }
+
+#screenshot(copy/save)
+logo-shift-s = { type = "exec", exec = { privileged = true, prog = "sh", args = ["-c", 'mkdir -p "$HOME/Pictures/screenshots" && geom=$(slurp) && grim -g "$geom" "$HOME/Pictures/screenshots/$(date +%F_%H-%M-%S_%3N).png"'] } }
+logo-shift-c = { type = "exec", exec = { privileged = true, prog = "sh", args = ["-c", 'geom=$(slurp) && grim -g "$geom" - | wl-copy --type image/png'] } }
+
+
+logo-q = "close"
+logo-shift-q = "quit"
+#logo-m = "toggle-mono"(useless one, idk)
+logo-shift-space = "toggle-floating"
+logo-shift-f = "toggle-fullscreen"
+logo-r = "reload-config-toml"
+
+logo-h = "focus-left"
+logo-j = "focus-down"
+logo-k = "focus-up"
+logo-l = "focus-right"
+logo-a = "focus-parent"
+
+#theres no such thing as focusing different monitors on jay through keybinds(at least i didn't find one) so it's just 'focus-left/right' one mor time  
+logo-comma = "focus-left"
+logo-period = "focus-right"
+logo-shift-comma = "move-left"
+logo-shift-period = "move-right"
+
+logo-shift-j = "move-down"
+logo-shift-k = "move-up"
+logo-shift-h = { type = "resize", dx2 = -50 }
+logo-shift-l = { type = "resize", dx2 = 50 }
+ctrl-logo-shift-k = { type = "resize", dy2 = -50 }
+ctrl-logo-shift-j = { type = "resize", dy2 = 50 }
+
+#somewhat useful
+logo-equal = "split-horizontal"
+logo-minus = "split-vertical"
+logo-Return = "toggle-split"
+
+#still don't use them
+#logo-alt-t = { type = "move-to-workspace", name = "scratch" }
+#logo-t = { type = "toggle-overlay", name = "scratch" }
+
+#media controls
+XF86AudioPlay = { type = "exec", exec = ["playerctl", "play-pause"] }
+XF86AudioNext = { type = "exec", exec = ["playerctl", "next"] }
+XF86AudioPrev = { type = "exec", exec = ["playerctl", "previous"] }
+
+#kinda sad as different monitors cant have same workspace numbers as on dwm but u can bind them to specific monitors through tags
+logo-1 = { type = "show-workspace", name = "1" }
+logo-shift-1 = { type = "move-to-workspace", name = "1" }
+logo-2 = { type = "show-workspace", name = "2" }
+logo-shift-2 = { type = "move-to-workspace", name = "2" }
+logo-3 = { type = "show-workspace", name = "3" }
+logo-shift-3 = { type = "move-to-workspace", name = "3" }
+logo-4 = { type = "show-workspace", name = "4" }
+logo-shift-4 = { type = "move-to-workspace", name = "4" }
+logo-5 = { type = "show-workspace", name = "5" }
+logo-shift-5 = { type = "move-to-workspace", name = "5" }
+logo-6 = { type = "show-workspace", name = "6" }
+logo-shift-6 = { type = "move-to-workspace", name = "6" }
+logo-7 = { type = "show-workspace", name = "7" }
+logo-shift-7 = { type = "move-to-workspace", name = "7" }
+logo-8 = { type = "show-workspace", name = "8" }
+logo-shift-8 = { type = "move-to-workspace", name = "8" }
+logo-9 = { type = "show-workspace", name = "9" }
+logo-shift-9 = { type = "move-to-workspace", name = "9" }
+
+ctrl-alt-F1 = { type = "switch-to-vt", num = 1 }
+ctrl-alt-F2 = { type = "switch-to-vt", num = 2 }
+ctrl-alt-F3 = { type = "switch-to-vt", num = 3 }
+ctrl-alt-F4 = { type = "switch-to-vt", num = 4 }
+
+#volume with wpctl
+[complex-shortcuts.XF86AudioRaiseVolume]
+mod-mask = ""
+repeat = true
+allow-locked = true
+action = { type = "exec", exec = ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%+"] }
+[complex-shortcuts.XF86AudioLowerVolume]
+mod-mask = ""
+repeat = true
+allow-locked = true
+action = { type = "exec", exec = ["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", "5%-"] }
+[complex-shortcuts.XF86AudioMute]
+mod-mask = ""
+allow-locked = true
+action = { type = "exec", exec = ["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"] }
+
+
